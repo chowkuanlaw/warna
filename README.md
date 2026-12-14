@@ -34,12 +34,27 @@ public/
   sw.js                 offline support after the first visit
   og.png                link preview image (WhatsApp, Telegram, social)
 vercel.json             output dir, wasm content type, caching headers
+middleware.js           the access gate and its splash screen
+package.json            one dependency for the gate (@vercel/functions)
 ```
 
 ## On a phone
 
 - Open the site and choose **Add to Home Screen** (Safari: Share menu; Chrome: ⋮ menu). It then opens full screen like an app and works offline.
 - **Export** opens the phone's share sheet, so you can tap *Save Image* to put the photo in Photos. On a computer it downloads the file.
+
+## Access code
+
+WARNA is private. Every visitor first sees the splash screen ("Sparks") and has to enter the access code. The code is **COLORFUL**, and it works in upper or lower case.
+
+- The code is checked on Vercel's server by `middleware.js`, before any of the app is sent. It never appears in a file a visitor downloads.
+- A correct code sets a secure cookie, so the visitor isn't asked again on that browser for a year. After a wrong code there is a short pause before the next try.
+- **Change the code:** add an environment variable `WARNA_ACCESS_CODE` in Vercel (Project → Settings → Environment Variables), then redeploy. Everyone has to enter the new code.
+- **Sign out on a device:** open `/__lock`.
+- **Switch the splash design:** change `GATE_STYLE` in `middleware.js` to `'spectrum'` (the colour-ring design).
+- **Still public:** link previews (`og.png`), the app icons, the install settings (manifest) and the splash images (`public/gate/`) stay viewable without the code.
+
+Deploying needs `npm install` (Vercel does this automatically) for the one dependency, `@vercel/functions`.
 
 ## Camera
 

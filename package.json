@@ -1,0 +1,9 @@
+{
+  "name": "warna",
+  "private": true,
+  "type": "module",
+  "description": "WARNA – a private photo editor that runs in the browser. Static site plus an access gate (middleware.js).",
+  "dependencies": {
+    "@vercel/functions": "^4.0.0"
+  }
+}
