@@ -41,6 +41,34 @@ vercel.json             output dir, wasm content type, caching headers
 - Open the site and choose **Add to Home Screen** (Safari: Share menu; Chrome: ⋮ menu). It then opens full screen like an app and works offline.
 - **Export** opens the phone's share sheet, so you can tap *Save Image* to put the photo in Photos. On a computer it downloads the file.
 
+## Camera
+
+On a phone, WARNA opens on the camera. Each shot goes straight into your WARNA library, then a sheet asks you to choose:
+- **Edit photo**: opens the shot in the editor. A selfie opens on the Face tool.
+- **Keep shooting**: goes back to the camera for the next shot.
+
+The camera has:
+- front/back switch, and flash/torch and zoom (chips or pinch) on phones that allow them
+- a rule-of-thirds grid and a 3 s / 10 s timer
+- a gallery button and a last-shot thumbnail
+- **Save the original to my phone**, which uses the share sheet
+
+The rear camera shoots at full resolution where the browser allows it. On a computer, use **Take a photo** on the welcome screen or the camera button in the top bar.
+
+## Face retouch
+
+Open the **Face** tool (Simple), or the **Face retouch** section under Develop (Pro).
+
+- **Auto**: finds the skin, smooths and evens it, and removes blemishes in one tap.
+- **Smooth skin**: takes out mid-scale unevenness and keeps the pores, so skin doesn't look plastic.
+- **Fade spots**: lightens freckles and small dark marks.
+- **Even tone**: takes out redness and blotches.
+- **Find blemishes** (Gentle / Normal / Thorough): places a heal spot on each pimple or spot it finds. They are ordinary heal spots: move one, or tap it to bring the original back.
+- **Remove**: tap a spot to heal it. Drag along a scar, a scratch or a stray hair to heal a line.
+- **Brushes**: Teeth (whiter), Eyes (brighter and sharper), Under-eye (lifts dark circles) and Soften (for skin the finder missed).
+
+Everything stays editable: the skin is one mask called *Face retouch*, and each brush keeps its own mask.
+
 ## Changing the brand later
 
 | What | Where |

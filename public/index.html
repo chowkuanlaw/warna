@@ -31,6 +31,64 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:10
 html,body{overscroll-behavior:none}
 @supports (height:100dvh){body{height:100dvh}}
 </style>
+<style>
+/* ================= camera ================= */
+#cam{position:fixed;inset:0;z-index:35;background:#000;color:#fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:var(--f)}
+#cam[hidden]{display:none!important}
+.brand i{flex:none}
+#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#cam.front video{transform:scaleX(-1)}
+#cam .cgrid{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:
+  linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% + .5px),transparent calc(66.66% + .5px)),
+  linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+#cam.grid .cgrid{opacity:1}
+#cam .ctop{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 18px max(12px,env(safe-area-inset-left));background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0))}
+#cam .cmark{display:flex;align-items:center;gap:8px;margin-right:auto;font-family:var(--disp);font-size:13px;letter-spacing:.16em}
+#cam .cmark i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px rgba(229,72,77,.7)}
+#cam .cbtn{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.18);position:relative;flex:none}
+#cam .cbtn svg.i{width:20px;height:20px}
+#cam .cbtn.on{background:#fff;color:#000;border-color:#fff}
+#cam .cbtn small{position:absolute;right:-2px;bottom:-2px;font:700 10px var(--f);background:var(--acc);color:#fff;border-radius:8px;padding:1px 4px}
+#cam .cbot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:28px max(22px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.65))}
+#cam .shut{width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:none;padding:5px;justify-self:center}
+#cam .shut b{display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:transform .12s,background .12s}
+#cam .shut:active b{transform:scale(.86);background:#ddd}
+#cam .shut[disabled]{opacity:.5}
+#cam .gal,#cam .last{width:54px;height:54px;border-radius:14px;border:2px solid rgba(255,255,255,.85);background:rgba(255,255,255,.08);display:grid;place-items:center;overflow:hidden;position:relative;padding:0;color:#fff}
+#cam .gal{justify-self:start}#cam .last{justify-self:end}
+#cam .last img{width:100%;height:100%;object-fit:cover;display:block}
+#cam .last em{position:absolute;right:3px;bottom:3px;font:700 10px var(--f);font-style:normal;background:var(--acc);border-radius:7px;padding:1px 5px}
+#cam .last[hidden]{display:grid!important;visibility:hidden}
+#cam .zooms{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(132px + env(safe-area-inset-bottom));z-index:3;display:flex;gap:6px;padding:4px;border-radius:20px;background:rgba(0,0,0,.4)}
+#cam .zooms button{min-width:40px;height:32px;border-radius:16px;font:600 12px var(--f);color:#fff;padding:0 8px}
+#cam .zooms button.on{background:rgba(255,255,255,.92);color:#000}
+#cam .cflash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+#cam .cflash.go{animation:camfl .38s ease-out}
+@keyframes camfl{0%{opacity:.85}100%{opacity:0}}
+#cam .ccount{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:400 120px var(--disp);color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5);pointer-events:none}
+#cam .cmsg{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center}
+#cam .cmsg b{font-family:var(--disp);font-weight:400;font-size:22px}
+#cam .cmsg p{margin:0;color:#bbb;font-size:14px;line-height:1.5;max-width:320px}
+#cam .cmsg .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#cam .cpill{height:46px;padding:0 20px;border-radius:23px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;color:#fff;border:1px solid rgba(255,255,255,.3)}
+#cam .cpill.pri{background:var(--acc);border-color:var(--acc)}
+#cam .csheet{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;width:min(440px,calc(100% - 24px));background:rgba(16,16,16,.97);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:camsh .28s cubic-bezier(.2,.8,.2,1)}
+#cam .csheet[hidden]{display:none}
+@keyframes camsh{from{opacity:0;transform:translate(-50%,18px)}}
+#cam .csheet img{width:76px;height:76px;border-radius:12px;object-fit:cover;display:block}
+#cam .csheet .ct b{display:block;font-size:16px;font-weight:600}
+#cam .csheet .ct span{display:block;font-size:12.5px;color:#aaa;margin-top:3px;line-height:1.4}
+#cam .csheet .ca{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cam .csheet .ca button{height:52px;border-radius:15px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;background:rgba(255,255,255,.1)}
+#cam .csheet .ca button.pri{background:var(--acc)}
+#cam .csheet .ca button[disabled]{opacity:.55}
+#cam .csheet .cs{grid-column:1/-1;display:flex;justify-content:center}
+#cam .csheet .cs button{height:36px;font-size:13px;color:#ccc;text-decoration:underline;text-underline-offset:3px}
+#invite .icam{margin-top:10px;width:min(320px,100%);height:46px;border-radius:23px;border:1px solid var(--ln3);color:var(--t1);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:9px}
+#invite .icam:hover{border-color:var(--t2)}
+@media (max-width:820px), (pointer:coarse) and (max-height:500px){#invite .icam{width:100%;margin-top:8px}}
+@media (pointer:coarse) and (max-height:500px) and (orientation:landscape){#cam .cbot{left:auto;top:0;width:120px;grid-template-columns:1fr;grid-template-rows:1fr auto 1fr;justify-items:center;padding:20px max(16px,env(safe-area-inset-right)) 20px 16px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.6))}#cam .gal,#cam .last{justify-self:center}#cam .gal{align-self:end}#cam .last{align-self:start}#cam .zooms{left:auto;right:140px;transform:none;bottom:20px}}
+</style>
 </head>
 <body>
 <style>
@@ -1100,6 +1158,11 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
 <symbol id="i-dust" viewBox="0 0 16 16"><circle cx="5" cy="5" r="1.100"/><circle cx="11" cy="9.500" r=".7"/><path d="M3 12.500c2-1 4-.5 6-2.300"/><path d="M12 2.500v4.500" stroke-dasharray="1 1"/></symbol>
 <symbol id="i-leak" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M14 4.500c-2.500.5-3.800 2.500-3.800 3.500s1.300 3 3.800 3.500" /></symbol>
 <symbol id="i-blur" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><circle cx="8" cy="8" r="4.500" stroke-dasharray="1.500 1.500"/><circle cx="8" cy="8" r="6.500" stroke-dasharray="1 2" opacity=".6"/></symbol>
+<symbol id="i-flipcam" viewBox="0 0 16 16"><path d="M2 5.500a1 1 0 0 1 1-1h2l1-1.500h4l1 1.500h2a1 1 0 0 1 1 1v6.500a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/><path d="M5.600 8.300a2.500 2.500 0 0 1 4.300-1.400M10.400 8.700a2.500 2.500 0 0 1-4.300 1.400M9.900 5.700v1.300H8.600M6.100 11.300v-1.300h1.300"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 16 16"><path d="M9 1.500 3.500 9h4l-1 5.500L12.500 7h-4z"/></symbol>
+<symbol id="i-timer" viewBox="0 0 16 16"><circle cx="8" cy="9" r="5.500"/><path d="M8 9V6.200M6.500 1.800h3M12.300 4.700l1-1"/></symbol>
+<symbol id="i-gallery" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.500"/><circle cx="5.800" cy="6.500" r="1.200"/><path d="m2.500 12 3.800-3.600 2.600 2.300 1.800-1.600 2.800 2.600"/></symbol>
+<symbol id="i-face" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M5.9 6.5v.2M10.1 6.5v.2M5.4 9.8c.8 1 1.7 1.5 2.6 1.5s1.8-.5 2.6-1.5"/></symbol>
 <symbol id="i-halo" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.300" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r="5" opacity=".55"/></symbol>
 <symbol id="i-glow" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 2v1M8 13v1M2 8h1M13 8h1M3.800 3.800l.7.7M11.500 11.500l.7.7M3.800 12.200l.7-.7M11.500 4.500l.7-.7" opacity=".55"/></symbol>
 <symbol id="i-soft" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.500" stroke-dasharray="1 1.300"/><circle cx="8" cy="8" r="2.500"/></symbol>
@@ -1128,6 +1191,7 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
   <header id="top">
     <div class="brand"><i></i><span>Warna</span></div>
     <button class="ib" id="b-lib" data-tip="Library  G" aria-label="Library"><svg class="i"><use href="#i-grid"/></svg></button>
+    <button class="ib" id="b-cam" data-tip="Camera" aria-label="Camera"><svg class="i"><use href="#i-snap"/></svg></button>
     <button class="btn pri pro-only only-d" id="b-open"><svg class="i"><use href="#i-open"/></svg>Open photo</button>
     <input type="file" id="file" accept="image/*,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.dng,.raf,.orf,.rw2,.rwl,.pef,.srw,.x3f,.3fr,.fff,.iiq,.mos,.erf,.kdc,.dcr,.mrw,.mef,.gpr" multiple hidden>
     <div class="tgs only-d pro-only" id="g-tools" role="toolbar" aria-label="Tools">
@@ -1360,7 +1424,7 @@ uniform vec4 uLight; uniform vec3 uWB; uniform vec4 uDetail; uniform float uShar
 uniform vec2 uSatVib; uniform vec3 uHsl[8];
 uniform vec3 uGrS,uGrM,uGrH; uniform vec2 uGrBB;
 uniform mat3 uLookM; uniform float uLookAmt; uniform vec4 uLookMono; uniform float uLookSat; uniform vec3 uLookTS,uLookTH,uLookTM;
-uniform int uNM; uniform int uSel; uniform vec4 uMA[${MAXM}],uMB[${MAXM}],uMC[${MAXM}],uM1[${MAXM}],uM2[${MAXM}],uM3[${MAXM}],uM4[${MAXM}];
+uniform int uNM; uniform int uSel; uniform vec4 uMA[${MAXM}],uMB[${MAXM}],uMC[${MAXM}],uM1[${MAXM}],uM2[${MAXM}],uM3[${MAXM}],uM4[${MAXM}],uM5[${MAXM}];
 const float W2=${(FILM_W * FILM_W).toFixed(1)}; const float PIV=${PIVOT};
 vec3 film(vec3 s){return s*(1.+s/W2)/(1.+s);}
 vec3 invFilm(vec3 d){vec3 b=1.-d;return .5*W2*(-b+sqrt(b*b+4.*d/W2));}
@@ -1397,17 +1461,17 @@ void main(){
   vec3 bf=tent(uBf,vUv,uPxF),bm=tent(uBm,vUv,uPxM),bc=tent(uBc,vUv,uPxC);
   vec2 s=suv(vUv);
   // ---- local masks: every mask adds its own deltas to the per-pixel parameters
-  vec4 l1=uLight; vec4 l2=vec4(0.); vec4 l3=vec4(0.); vec4 l4=vec4(0.); float selW=0.;
+  vec4 l1=uLight; vec4 l2=vec4(0.); vec4 l3=vec4(0.); vec4 l4=vec4(0.); vec4 l5=vec4(0.); float selW=0.;
   if(uNM>0){
     vec3 labm=oklab(bf); float lg=pow(max(luma(bf),0.),1./2.2);
     // masks come in groups: a mask, then components that add to it (1), subtract from it (2) or intersect it (3);
     // the group's combined weight carries the first mask's adjustments
     float gw=0.; int head=-1; bool hasSel=false;
     for(int i=0;i<${MAXM};i++){ if(i>=uNM)break; float w=maskW(i,s,labm,lg); int op=int(uMC[i].w+.5);
-      if(op==0||head<0){ if(head>=0){ l1+=gw*uM1[head]; l2+=gw*uM2[head]; l3+=gw*uM3[head]; l4+=gw*uM4[head]; if(hasSel)selW=gw; } head=i; gw=w; hasSel=false; }
+      if(op==0||head<0){ if(head>=0){ l1+=gw*uM1[head]; l2+=gw*uM2[head]; l3+=gw*uM3[head]; l4+=gw*uM4[head]; l5+=gw*uM5[head]; if(hasSel)selW=gw; } head=i; gw=w; hasSel=false; }
       else if(op==1) gw=max(gw,w); else if(op==2) gw*=1.-w; else gw*=w;
       if(i==uSel)hasSel=true; }
-    if(head>=0){ l1+=gw*uM1[head]; l2+=gw*uM2[head]; l3+=gw*uM3[head]; l4+=gw*uM4[head]; if(hasSel)selW=gw; }
+    if(head>=0){ l1+=gw*uM1[head]; l2+=gw*uM2[head]; l3+=gw*uM3[head]; l4+=gw*uM4[head]; l5+=gw*uM5[head]; if(hasSel)selW=gw; }
   }
   if(l4.w>0.){ float ed=abs(log2(luma(c)+.0025)-log2(luma(bf)+.0025)); c=mix(c,bf,clamp(l4.w,0.,1.)*.8*(1.-smoothstep(.04,.22,ed))); }   // local noise reduction
   float lb=clamp(l3.z,0.,1.);                         // lens blur painted in by a mask: fall back through the blur pyramid
@@ -1425,7 +1489,14 @@ void main(){
   float gate=mix(smoothstep(.03,.12,abs(dS)),1.,uSharpD.x);
   float add=sharp*dS*sm*gate/(1.+abs(dS)*mix(4.,.9,uSharpD.x)) + tex*(dM*.9+dF*.4)/(1.+abs(dM)*3.);
   add+=clarity*(dC*.95+dM*.55)*midw/(1.+dC*dC*5.);
+  // ---- face retouch, inside masks that carry it: smooth takes the mid band (blotches, bumps) and part of the coarse one
+  // away and keeps the fine band (pores); strong edges (brows, lashes, the line of the lips) are left alone
+  if(l5.x>0.||l5.y>0.){ float sw=clamp(l5.x,0.,1.)/(1.+dM*dM*9.); add-=sw*(dM*.95+dC*.32+dF*.12);
+    float dk=min(dF+dM,0.); add-=clamp(l5.y,0.,1.)*dk*.95/(1.+dk*dk*3.); }
   c*=exp2(add*(1.-lb));
+  // even tone: the skin's colour comes from the skin around it, so red patches and blotches fade; big colour edges stay
+  if(l5.z>0.){ vec3 lc=oklab(max(c,0.)), ln=oklab(max(bm,0.)); vec2 dab=ln.yz-lc.yz; float ch=dot(dab,dab);
+    lc.yz+=dab*clamp(l5.z,0.,1.)*.92/(1.+ch*900.); c=max(unoklab(lc),0.); }
   // ---- dehaze: dark-channel transmission estimate against the airlight
   if(dehaze!=0.){
     vec3 A=uAir;
@@ -1905,7 +1976,7 @@ function Engine(canvas, force) {
       U.v3('uGrS', u.grS); U.v3('uGrM', u.grM); U.v3('uGrH', u.grH); U.v2('uGrBB', u.grBlend, u.grBal);
       U.m3('uLookM', u.lookM); U.f('uLookAmt', u.lookAmt); U.v4('uLookMono', u.lookMono); U.f('uLookSat', u.lookSat); U.v3('uLookTS', u.lookTS); U.v3('uLookTH', u.lookTH); U.v3('uLookTM', u.lookTM || [0, 0, 0]);
       U.i('uNM', u.nm); U.i('uSel', u.sel);
-      U.a4('uMA[0]', u.MA); U.a4('uMB[0]', u.MB); U.a4('uMC[0]', u.MC); U.a4('uM1[0]', u.M1); U.a4('uM2[0]', u.M2); U.a4('uM3[0]', u.M3); U.a4('uM4[0]', u.M4);
+      U.a4('uMA[0]', u.MA); U.a4('uMB[0]', u.MB); U.a4('uMC[0]', u.MC); U.a4('uM1[0]', u.M1); U.a4('uM2[0]', u.M2); U.a4('uM3[0]', u.M3); U.a4('uM4[0]', u.M4); U.a4('uM5[0]', u.M5);
       draw(); p.devOk = true; p.Gok = false;
       p.glow = (u.halation > 0 || u.bloom > 0) && Math.min(w, h) >= 48;
       if (p.glow) {
@@ -2306,7 +2377,8 @@ const icon = n => { const s = document.createElementNS('http://www.w3.org/2000/s
 
 const HSL_BANDS = ['Red', 'Orange', 'Yellow', 'Green', 'Aqua', 'Blue', 'Purple', 'Magenta'];
 const HSL_HUES = [28, 58, 100, 142, 196, 256, 304, 340];   // OKLab hue centres, same table as the shader
-const MASK_ADJ = ['exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks', 'temp', 'tint', 'hue', 'saturation', 'texture', 'clarity', 'dehaze', 'sharpen', 'noise', 'blur'];
+const MASK_ADJ = ['exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks', 'temp', 'tint', 'hue', 'saturation', 'texture', 'clarity', 'dehaze', 'sharpen', 'noise', 'blur', 'smooth', 'spots', 'even'];
+const POS_ADJ = { noise: 1, blur: 1, smooth: 1, spots: 1, even: 1 };   // mask settings that only go up from 0
 const DEF = {
   exposure: 0, contrast: 0, highlights: 0, shadows: 0, whites: 0, blacks: 0,
   temp: 0, tint: 0, vibrance: 0, saturation: 0,
@@ -2342,7 +2414,7 @@ const NAMES = {
   sharpen: 'Sharpening', sharpRadius: 'Radius', sharpDetail: 'Detail', sharpMask: 'Masking', lensDist: 'Distortion', lensVig: 'Vignetting', defringeP: 'Purple fringe', defringeG: 'Green fringe',
   pcHi: 'Highlights', pcLi: 'Lights', pcDa: 'Darks', pcSh: 'Shadows', pcS1: 'Shadow split', pcS2: 'Middle split', pcS3: 'Highlight split', nr: 'Noise reduction', nrColor: 'Colour noise',
   vignette: 'Vignette', vigMid: 'Midpoint', vigRound: 'Roundness', vigFeather: 'Feather', grain: 'Grain', grainSize: 'Size', grainRough: 'Roughness',
-  ca: 'Fringing', halation: 'Halation', bloom: 'Bloom', lookAmt: 'Strength', lookMood: 'Mood', blur: 'Lens blur',
+  ca: 'Fringing', halation: 'Halation', bloom: 'Bloom', lookAmt: 'Strength', lookMood: 'Mood', blur: 'Lens blur', smooth: 'Smooth skin', spots: 'Fade spots', even: 'Even tone',
   dust: 'Dust', scratches: 'Scratches', leak: 'Light leak', leakType: 'Leak shape', leakRot: 'Leak angle', leakMode: 'Leak blend', diffuse: 'Diffusion', glow: 'Glow',
   tilt: 'Tilt-shift', tiltPos: 'Focus line', tiltWidth: 'Focus band', tiltAngle: 'Band angle', motion: 'Motion blur', motionAngle: 'Motion angle', fxSeed: 'Variation'
 };
@@ -2618,7 +2690,7 @@ function buildUniforms(img, P, o) {
   u.outSharp = o.outSharp || 0; u.seed = o.seed || 0;
   const n = Math.min(MAXM, P.masks.length);
   u.MA = new Float32Array(MAXM * 4); u.MB = new Float32Array(MAXM * 4); u.MC = new Float32Array(MAXM * 4);
-  u.M1 = new Float32Array(MAXM * 4); u.M2 = new Float32Array(MAXM * 4); u.M3 = new Float32Array(MAXM * 4); u.M4 = new Float32Array(MAXM * 4);
+  u.M1 = new Float32Array(MAXM * 4); u.M2 = new Float32Array(MAXM * 4); u.M3 = new Float32Array(MAXM * 4); u.M4 = new Float32Array(MAXM * 4); u.M5 = new Float32Array(MAXM * 4);
   u.nm = n; u.sel = o.sel == null ? -1 : o.sel;
   for (let i = 0; i < n; i++) {
     const m = P.masks[i], k = i * 4, raster = m.type === 'brush' || m.type === 'sky' || m.type === 'subject';
@@ -2635,6 +2707,7 @@ function buildUniforms(img, P, o) {
     u.M2.set([A.temp / 100, A.tint / 100, A.saturation / 100, A.clarity / 100 * 0.8], k);
     u.M3.set([A.dehaze / 100, A.sharpen / 100 * 1.5, Math.max(0, A.blur || 0) / 100, (A.texture || 0) / 100], k);
     u.M4.set([(A.whites || 0) / 100, (A.blacks || 0) / 100, (A.hue || 0) / 100, Math.max(0, A.noise || 0) / 100], k);
+    u.M5.set([Math.max(0, A.smooth || 0) / 100, Math.max(0, A.spots || 0) / 100, Math.max(0, A.even || 0) / 100, 0], k);
     u.MC[k + 3] = i > 0 ? ({ add: 1, sub: 2, int: 3 })[m.op] || 0 : 0;
   }
   const sp = P.spots || []; u.ns = Math.min(MAX_SPOTS, sp.length); u.SP = new Float32Array(MAX_SPOTS * 4); u.SS = new Float32Array(MAX_SPOTS * 4);
@@ -2777,7 +2850,7 @@ function subjectMask(img, o) {
   let cover = 0, ys = 0; for (let i = 0; i < n; i++) { cover += g[i]; ys += g[i] * Y[i]; }
   return { raster: upsampleMask(g, w, h), cover: cover / n, ym: cover > 0 ? ys / cover : 0.5 };
 }
-const newAdj = () => ({ exposure: 0, contrast: 0, highlights: 0, shadows: 0, whites: 0, blacks: 0, temp: 0, tint: 0, hue: 0, saturation: 0, texture: 0, clarity: 0, dehaze: 0, sharpen: 0, noise: 0, blur: 0 });
+const newAdj = () => ({ exposure: 0, contrast: 0, highlights: 0, shadows: 0, whites: 0, blacks: 0, temp: 0, tint: 0, hue: 0, saturation: 0, texture: 0, clarity: 0, dehaze: 0, sharpen: 0, noise: 0, blur: 0, smooth: 0, spots: 0, even: 0 });
 const MASK_TYPES = { brush: 'Brush', linear: 'Linear gradient', radial: 'Radial gradient', sky: 'Sky', subject: 'Subject', lum: 'Luminance range', color: 'Colour range' };
 let maskSeq = 1;
 function newMask(type, extra) {
@@ -2858,7 +2931,7 @@ function sanitizeMask(s) {
   if (m.type === 'sky' || m.type === 'subject') m.feather = num(s.feather, 0, 100, 15);
   if (m.type === 'lum') { m.lo = num(s.lo, 0, 100, 60); m.hi = num(s.hi, 0, 100, 100); if (m.hi < m.lo) m.hi = m.lo; m.smooth = num(s.smooth, 0, 100, 30); }
   if (m.type === 'color') { if (Array.isArray(s.lab)) m.lab = [num(s.lab[0], 0, 1, 0.6), num(s.lab[1], -0.5, 0.5, 0), num(s.lab[2], -0.5, 0.5, 0)]; m.tol = num(s.tol, 1, 100, 30); }
-  if (s.adj && typeof s.adj === 'object') for (const k of MASK_ADJ) if (k in s.adj) m.adj[k] = num(s.adj[k], k === 'exposure' ? -4 : k === 'noise' || k === 'blur' ? 0 : -100, k === 'exposure' ? 4 : 100, 0);
+  if (s.adj && typeof s.adj === 'object') for (const k of MASK_ADJ) if (k in s.adj) m.adj[k] = num(s.adj[k], k === 'exposure' ? -4 : POS_ADJ[k] ? 0 : -100, k === 'exposure' ? 4 : 100, 0);
   return m;
 }
 function decodeRecipe(str) { try { return JSON.parse(new TextDecoder().decode(b62dec(str))); } catch (e) { return null; } }
@@ -3147,7 +3220,7 @@ async function openFiles(files) {
       n++;
       if (isRaw && dec.preview && !many) toast('Opened the camera\'s built-in preview of this RAW file: its sensor data could not be developed here', 4200);
       else if (isRaw && !many) toast('Developed the ' + ((dec.exif && dec.exif.raw) || 'RAW') + ' file' + (dec.exif && dec.exif.model ? ' from the ' + [dec.exif.make, dec.exif.model].filter(Boolean).join(' ').replace(/^(\S+) \1/i, '$1') : '') + (scaled || dec.size && dec.size[0] > w ? ', working at ' + w + ' × ' + h : ''), 3200);
-      else if (scaled && !many) toast('Opened at ' + w + ' × ' + h + ' (working limit ' + SRC_MAX + ' px)', 3200);
+      else if (scaled && !many && !CAM.busy) toast('Opened at ' + w + ' × ' + h + ' (working limit ' + SRC_MAX + ' px)', 3200);
     } catch (e) { console.warn(e); toast('Could not decode ' + (f.name || 'that image')); }
   }
   busy(false); syncLibButton();
@@ -3291,7 +3364,7 @@ function drawView() {
   if (!GL) { view2D(r, split); return; }
   const z = curZoom() * DPR(), pz = mainPipe.w / fullOut()[0];
   const pulse = 0.55 + 0.25 * Math.sin(performance.now() / 170), fxu = S.fxu || {};
-  const ov = fxu.glow ? -fxu.glow : S.touchOv ? pulse : S.paintOv ? 0.45 : (S.overlay && showOverlayNow()) || S.flash ? 1 : 0, ovCol = S.touchOv ? [1, 0.97, 0.9] : S.paintOv ? (S.paint.mode === 'light' ? [1, 0.82, 0.5] : [0.4, 0.55, 1]) : null;
+  const ov = fxu.glow ? -fxu.glow : S.touchOv ? pulse : S.paintOv ? 0.45 : (S.overlay && showOverlayNow()) || S.flash ? 1 : 0, ovCol = S.touchOv ? [1, 0.97, 0.9] : S.paintOv ? paintMode().col : null;
   const bk = fxu.breath || 1, rb = bk === 1 ? r : [r[0] - r[2] * (bk - 1) / 2, r[1] - r[3] * (bk - 1) / 2, r[2] * bk, r[3] * bk];
   const ovMode = !ovCol && ov > 0 && S.overlay ? ({ bw: 1, edge: 2 })[S.ovMode] || 0 : 0;
   const vo = { split, clip: S.clip === true ? 3 : S.clip || 0, overlay: ov, ovCol, ovMode, ovT: ovMode === 2 ? Math.round(performance.now() / 50) % 1000 / 20 : 0, proof: S.proof, nearest: z / pz > 2.5, minify: z / pz < 0.6, bg: appEl.dataset.theme === 'light' ? 0.42 : 0.062,
@@ -4363,6 +4436,20 @@ function buildDevelop() {
   { const r = el('div', 'frow sm'); const t = el('span', 'note', 'Judge sharpening and noise at 100%: at fit size they are scaled to the screen.'); const z = el('button', 'chip', 'View 100%'); z.type = 'button'; z.id = 'b-det100'; z.onclick = () => zoom100(); r.append(t, z); r.style.alignItems = 'center'; r.style.gap = '8px'; b.appendChild(r); }
   b.appendChild(sub('Noise reduction')); b.appendChild(pslider('nr', { label: 'Luminance', name: 'Noise reduction' })); b.appendChild(pslider('nrColor', { label: 'Colour', name: 'Colour noise reduction' }));
 
+  b = section('retouch', 'Face retouch', { home: 'r:develop', short: 'Face', glOnly: true, shut: false, reset: () => resetFace() });
+  { const r = el('div', 'frow sm'); r.style.gridTemplateColumns = '1fr'; const row = el('div', 'row'); row.style.flexWrap = 'wrap';
+    const mk = (ic, label, fn, title) => { const x = el('button', 'chip'); x.type = 'button'; x.append(icon(ic), el('span', null, label)); x.onclick = fn; if (title) x.title = title; row.appendChild(x); return x; };
+    mk('wand', 'Auto retouch', autoRetouch, 'Smooth and even the skin and remove blemishes');
+    mk('dust', 'Find blemishes', findSpotsUI, 'Place heal spots on pimples and spots');
+    mk('heal', 'Remove spots', () => { S.healMode = 'heal'; setTool('heal'); }, 'Tap a spot to heal it; drag along a scar');
+    r.appendChild(row); b.appendChild(r); }
+  for (const k of FACE_KEYS) b.appendChild(slider({ id: 'face-' + k, label: FACE_INFO[k][1], name: FACE_INFO[k][1], min: 0, max: 100, step: 1, dec: 0, def: 0, get: () => faceGet(k), set: v => { faceSet(k, v); } }));
+  b.appendChild(sub('Brushes'));
+  { const row = el('div', 'row'); row.style.flexWrap = 'wrap'; row.style.gap = '6px';
+    for (const id of ['teeth', 'eyes', 'undereye', 'soften']) { const x = el('button', 'chip', PAINT_MODES[id].short); x.type = 'button'; x.onclick = () => { S.paint.mode = id; S.paint.erase = false; if (S.paint.size > 20) S.paint.size = 8; if (S.tool === 'paint') { const t = $('#toolbar2'); if (t) t.dataset.k = ''; setTool('view', true); } setTool('paint'); syncAll(); };
+      syncers.push(() => x.classList.toggle('on', S.tool === 'paint' && S.paint.mode === id)); row.appendChild(x); }
+    b.appendChild(row); b.appendChild(el('p', 'note', 'Each brush keeps its own mask: paint with it again to add, Alt to erase. Blemishes become heal spots you can move or tap away.')); }
+
   b = section('lens', 'Lens corrections', { home: 'r:develop', short: 'Lens', glOnly: true, shut: true, keys: ['lensDist', 'lensVig', 'defringeP', 'defringeG'], reset: () => resetKeys(SEC.lens.keys, 'Lens corrections') });
   b.appendChild(sub('Profile, by hand')); b.appendChild(pslider('lensDist', { name: 'Lens distortion' })); b.appendChild(pslider('lensVig', { name: 'Lens vignetting' }));
   b.appendChild(sub('Defringe')); b.appendChild(pslider('defringeP')); b.appendChild(pslider('defringeG'));
@@ -4938,22 +5025,22 @@ function nudgeDone() { store.set('nudged', true); }
 function lookName(name, sub) { const n = $('#lookname'); if (!name) { n.classList.remove('show'); return; } n.querySelector('b').textContent = name; n.querySelector('span').textContent = sub || ''; n.classList.add('show'); }
 
 // ---- Simple tools -------------------------------------------------------------------------------
-const STOOLS = [['looks', 'Looks', 'looks'], ['light', 'Light', 'sun'], ['color', 'Colour', 'drop2'], ['fx', 'Effects', 'fx'], ['crop', 'Crop', 'crop'], ['frame', 'Frame', 'frame']];
+const STOOLS = [['looks', 'Looks', 'looks'], ['light', 'Light', 'sun'], ['color', 'Colour', 'drop2'], ['face', 'Face', 'face'], ['fx', 'Effects', 'fx'], ['crop', 'Crop', 'crop'], ['frame', 'Frame', 'frame']];
 const SCTL = {
   light: [['exposure', 'sun'], ['contrast', 'contrast'], ['highlights', 'hi'], ['shadows', 'lo'], ['whites', 'whites'], ['blacks', 'blacks']],
   color: [['temp', 'temp'], ['tint', 'tint'], ['vibrance', 'vib'], ['saturation', 'sat']],
   fx: [['grain', 'grain'], ['dust', 'dust'], ['leak', 'leak'], ['tilt', 'blur'], ['halation', 'halo'], ['glow', 'glow'], ['diffuse', 'soft'], ['vignette', 'vig'], ['scratches', 'dust'], ['motion', 'blur'], ['ca', 'fringe']]
 };
-const STOOL_KEYS = { light: ['exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks'], color: ['temp', 'tint', 'vibrance', 'saturation', 'hsl'], fx: ['grain', 'dust', 'scratches', 'leak', 'tilt', 'motion', 'halation', 'glow', 'diffuse', 'vignette', 'ca', 'bloom'], crop: ['geo'], frame: ['frame', 'text'], looks: ['look'] };
+const STOOL_KEYS = { face: [], light: ['exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks'], color: ['temp', 'tint', 'vibrance', 'saturation', 'hsl'], fx: ['grain', 'dust', 'scratches', 'leak', 'tilt', 'motion', 'halation', 'glow', 'diffuse', 'vignette', 'ca', 'bloom'], crop: ['geo'], frame: ['frame', 'text'], looks: ['look'] };
 S.stool = 'looks'; S.sctl = { light: 'exposure', color: 'temp', fx: 'grain' }; S.targetMode = 'lum'; S.paint = { mode: 'light', size: 10, flow: 55 }; S.colorTouch = 'hs';
 const PANES = {};
 function buildSimple() {
   const host = $('#spanel'), bar = $('#stools');
   PANES.looks = buildLookPane(host);
   for (const t of ['light', 'color', 'fx']) PANES[t] = buildCtlPane(host, t);
-  PANES.crop = buildCropPane(host); PANES.frame = buildFramePane(host);
+  PANES.face = buildFacePane(host); PANES.crop = buildCropPane(host); PANES.frame = buildFramePane(host);
   STOOLS.forEach(([id, name, ic]) => { const b = el('button', 'stool'); b.type = 'button'; b.dataset.st = id; b.append(icon(ic), el('span', null, name)); b.onclick = () => setSTool(id); bar.appendChild(b); });
-  syncers.push(() => bar.querySelectorAll('.stool').forEach(b => { b.classList.toggle('on', b.dataset.st === S.stool); const ks = STOOL_KEYS[b.dataset.st]; b.classList.toggle('mod', ks.some(k => k === 'look' ? P.look !== 'none' : JSON.stringify(P[k]) !== JSON.stringify(DEF[k]))); }));
+  syncers.push(() => bar.querySelectorAll('.stool').forEach(b => { b.classList.toggle('on', b.dataset.st === S.stool); const ks = STOOL_KEYS[b.dataset.st]; b.classList.toggle('mod', b.dataset.st === 'face' ? !!(faceMask() || P.spots.length || P.masks.some(m => m.paint && PAINT_MODES[m.paint] && PAINT_MODES[m.paint].face)) : ks.some(k => k === 'look' ? P.look !== 'none' : JSON.stringify(P[k]) !== JSON.stringify(DEF[k]))); }));
   setSTool('looks', true);
 }
 function paneGhost(old) {
@@ -4980,7 +5067,7 @@ function setSTool(id, quiet) {
 }
 function applySToolMode() { // which on-photo tool each Simple tool arms
   const id = S.stool;
-  const want = id === 'crop' ? 'crop' : id === 'light' ? (S.paintOn ? 'paint' : 'target') : id === 'color' ? 'target' : id === 'frame' ? 'frame' : 'view';
+  const want = id === 'face' ? (S.faceTool === 'heal' ? 'heal' : PAINT_MODES[S.faceTool] ? 'paint' : 'view') : id === 'crop' ? 'crop' : id === 'light' ? (S.paintOn ? 'paint' : 'target') : id === 'color' ? 'target' : id === 'frame' ? 'frame' : 'view';
   if (id === 'light') S.targetMode = 'lum'; if (id === 'color') S.targetMode = 'color';
   if (S.tool !== want) setTool(want, true);
 }
@@ -5030,6 +5117,7 @@ function buildCtlPane(host, tool) {
 const LEAK_NAMES = ['Edge', 'Corner burn', 'Prism', 'Flare', 'Long edge', 'Two edges'];
 const LEAK_SW = ['linear-gradient(90deg,#2a1a12,#c8501a 70%,#ffd08a)', 'radial-gradient(circle at 100% 100%,#fff3d8,#e0303c 40%,#2a1414 80%)', 'linear-gradient(135deg,#222 20%,#e04a4a,#e8d040,#40c070,#4080e0,#222 80%)', 'radial-gradient(circle at 75% 25%,#fff1cc,#d08a40 35%,#241a14 70%)', 'linear-gradient(90deg,#2a1a12 20%,#ff8a2a 60%,#fff 95%)', 'linear-gradient(90deg,#ffb04a,#2a1a12 35%,#2a1a12 65%,#ff4a1a)'];
 function setPaint(on) {
+  if (on && S.paint.mode !== 'light' && S.paint.mode !== 'shadow') S.paint.mode = 'light';
   S.paintOn = on; if (on) { hint(coarse ? 'Paint with a finger. Light brightens, Shadow darkens.' : 'Paint on the photo. Light brightens, Shadow darkens. A pen’s pressure sets the strength.', 4200); }
   applySToolMode(); syncAll();
 }
@@ -5074,7 +5162,7 @@ function showInvite() { // the first screen: your own photos first; three sample
   demos.append(el('div', 'ilab', list.length > 1 ? 'Or try one of these' : 'Or try a sample photo'), tiles);
   const mark = el('div', 'imark'); mark.append(el('i'), el('span', null, APP_NAME));
   const hero = el('div', 'ihero'); hero.setAttribute('aria-hidden', 'true'); const hcap = el('div', 'ihcap'), hstrip = el('div', 'ihstrip'); hero.append(hcap);
-  const body = el('div', 'ibody'); body.append(mark, el('h4', null, 'Make it pop. Keep it yours.'), el('p', null, 'Looks, curves and masks, right in your browser. Pick one photo, a few, or a whole folder: they stay on this device, nothing is uploaded.'), big, demos, el('div', 'ibyline', 'A Chow Kuan project \u00b7 Malaysia'));
+  const body = el('div', 'ibody'); body.append(mark, el('h4', null, 'Make it pop. Keep it yours.'), el('p', null, 'Looks, curves and masks, right in your browser. Pick one photo, a few, or a whole folder: they stay on this device, nothing is uploaded.'), big, ...(camOK() ? [(() => { const b = el('button', 'icam'); b.type = 'button'; b.append(icon('snap'), el('span', null, 'Take a photo')); b.onclick = () => openCamera(); return b; })()] : []), demos, el('div', 'ibyline', 'A Chow Kuan project \u00b7 Malaysia'));
   const left = el('div', 'ileft'); left.append(hero, hstrip);
   v.append(left, x, body);
   inviteThumbs(); syncCta(); heroStart(hero, hcap, hstrip);
@@ -5400,7 +5488,7 @@ function buildToolbar2() {
     if (S.tool === 'target') tb.append(seg([['lum', 'Tone'], ['color', 'Colour'], ['curve', 'Curve']], () => S.targetMode, v => { S.targetMode = v; syncAll(); }), done);
     else { const er = el('button', 'ib'); er.type = 'button'; er.appendChild(icon('erase')); er.title = 'Erase'; er.onclick = () => { S.paint.erase = !S.paint.erase; er.classList.toggle('on', S.paint.erase); }; er.classList.toggle('on', !!S.paint.erase);
       const sz = slider({ id: 'tb-psize', label: 'Size', min: 2, max: 40, def: -1, get: () => S.paint.size, set: v => { S.paint.size = v; schedule(); } }), fl = slider({ id: 'tb-pflow', label: 'Strength', min: 5, max: 100, def: -1, get: () => S.paint.flow, set: v => { S.paint.flow = v; } });
-      tb.append(seg([['light', 'Light'], ['shadow', 'Shadow']], () => S.paint.mode, v => { S.paint.mode = v; }), sz, fl, er, done); sz.sync(); fl.sync(); }
+      tb.append(paintMode().face ? el('span', 'glab', paintMode().name) : seg([['light', 'Light'], ['shadow', 'Shadow']], () => S.paint.mode, v => { S.paint.mode = v; }), sz, fl, er, done); sz.sync(); fl.sync(); }
     return; }
   const mk = (k, label, min, max) => slider({ id: 'tb-' + k, label, min, max, def: -1, get: () => S.brush[k], set: v => { S.brush[k] = v; schedule(); } });
   const er = el('button', 'ib'); er.type = 'button'; er.appendChild(icon('erase')); er.title = 'Erase'; er.setAttribute('aria-label', 'Erase'); er.onclick = () => { S.brush.erase = !S.brush.erase; er.classList.toggle('on', S.brush.erase); }; er.classList.toggle('on', S.brush.erase);
@@ -5467,7 +5555,7 @@ function buildMasks() {
   const bw = el('div'); [['size', 'Brush size', 1, 60], ['feather', 'Brush feather', 0, 100], ['flow', 'Flow', 5, 100]].forEach(([k, l, a, z]) => bw.appendChild(slider({ id: 'brush-' + k, label: l, min: a, max: z, def: -1, get: () => S.brush[k], set: v => { S.brush[k] = v; } }))); ed.appendChild(bw);
   ed.appendChild(ms('opacity', 'Amount', 0, 100, 100, 'amount'));
   ed.appendChild(sub('Adjust inside the mask'));
-  const AR = { exposure: [-4, 4, 0.01, 2], blur: [0, 100, 1, 0], noise: [0, 100, 1, 0] }, ML = { hue: 'Hue', noise: 'Noise', sharpen: 'Sharpness', blur: 'Blur' };
+  const AR = { exposure: [-4, 4, 0.01, 2], blur: [0, 100, 1, 0], noise: [0, 100, 1, 0], smooth: [0, 100, 1, 0], spots: [0, 100, 1, 0], even: [0, 100, 1, 0] }, ML = { hue: 'Hue', noise: 'Noise', sharpen: 'Sharpness', blur: 'Blur' };
   const adjWrap = el('div'); ed.appendChild(adjWrap); const compNote = el('p', 'note'); ed.appendChild(compNote);
   MASK_ADJ.forEach(k => { const r = AR[k] || [-100, 100, 1, 0]; adjWrap.appendChild(slider(Object.assign({ id: 'madj-' + k, label: ML[k] || NAMES[k], name: 'Mask ' + (ML[k] || NAMES[k]).toLowerCase(), min: r[0], max: r[1], step: r[2], dec: r[3], get: () => selMask() ? selMask().adj[k] : 0, set: v => { const m = selMask(); if (m) { m.adj[k] = v; invalidate(1); } }, grad: k === 'temp' ? 'linear-gradient(90deg,#3c66b0,#8a8a8a 50%,#c79a3a)' : k === 'tint' ? 'linear-gradient(90deg,#3f9a4c,#8a8a8a 50%,#b44aa6)' : null }, hold))); });
   // mask arithmetic: a mask can add to, subtract from, or intersect the mask above it
@@ -5927,11 +6015,22 @@ function colorOverlay(w) {
   x.putImageData(id, 0, 0); return cv;
 }
 // ---- paint light and shadow ------------------------------------------------------------------------
+// what each paint brush puts inside its mask; the face brushes are tuned to be safe at full strength
+const PAINT_MODES = {
+  light:    { name: 'Painted light',  adj: { exposure: 0.6, shadows: 10 }, col: [1, 0.82, 0.5], ring: '#fff3dc', trail: '255,226,170' },
+  shadow:   { name: 'Painted shadow', adj: { exposure: -0.6, highlights: -10 }, col: [0.4, 0.55, 1], ring: '#bcd0ff', trail: '120,160,255' },
+  teeth:    { face: 1, name: 'Whiter teeth', short: 'Teeth', adj: { exposure: 0.22, saturation: -60, temp: -10, highlights: -8 }, col: [0.75, 0.9, 1], ring: '#dff3ff', trail: '200,235,255' },
+  eyes:     { face: 1, name: 'Brighter eyes', short: 'Eyes', adj: { exposure: 0.28, clarity: 22, sharpen: 35, saturation: 12, whites: 8 }, col: [0.6, 1, 0.85], ring: '#d6fff0', trail: '160,255,215' },
+  undereye: { face: 1, name: 'Under-eye', short: 'Under-eye', adj: { exposure: 0.2, shadows: 22, smooth: 45, even: 45, temp: 4 }, col: [1, 0.75, 0.85], ring: '#ffe0ea', trail: '255,190,215' },
+  soften:   { face: 1, name: 'Softened skin', short: 'Soften', adj: { smooth: 70, spots: 45, even: 45 }, col: [1, 0.9, 0.7], ring: '#fff0d6', trail: '255,225,180' }
+};
+const paintMode = () => PAINT_MODES[S.paint.mode] || PAINT_MODES.light;
 function paintMask(mode) {
   let i = P.masks.findIndex(m => m.type === 'brush' && m.paint === mode);
   if (i < 0) { if (P.masks.length >= MAXM) { toast('A photo can carry ' + MAXM + ' masks. Delete one to paint.'); return -1; }
-    const m = newMask('brush', { raster: new Uint8Array(MASK_RES * MASK_RES), name: mode === 'light' ? 'Painted light' : 'Painted shadow', paint: mode });
-    if (mode === 'light') { m.adj.exposure = 0.6; m.adj.shadows = 10; } else { m.adj.exposure = -0.6; m.adj.highlights = -10; }
+    const pm = PAINT_MODES[mode] || PAINT_MODES.light;
+    const m = newMask('brush', { raster: new Uint8Array(MASK_RES * MASK_RES), name: pm.name, paint: mode });
+    Object.assign(m.adj, pm.adj);
     P.masks.push(m); i = P.masks.length - 1; }
   return i;
 }
@@ -5956,7 +6055,7 @@ function paintMove(g, x, y, e) {
   for (let k = 1; k <= n; k++) { const t = k * st / dist; paintStamp(g.m, g.i, [l[0] + (s[0] - l[0]) * t, l[1] + (s[1] - l[1]) * t], pr); }
   g.last = [l[0] + (s[0] - l[0]) * n * st / dist, l[1] + (s[1] - l[1]) * n * st / dist]; invalidate(1);
 }
-function paintEnd(g) { S.paintOv = false; g.fade = performance.now(); S.trail = g; invalidate(1); commit(S.paint.erase ? 'Paint erased' : S.paint.mode === 'light' ? 'Painted light' : 'Painted shadow'); }
+function paintEnd(g) { S.paintOv = false; g.fade = performance.now(); S.trail = g; invalidate(1); commit(S.paint.erase ? 'Paint erased' : paintMode().name); }
 
 // ---- 100% loupe ------------------------------------------------------------------------------------------
 const loupePipe = GL ? E.pipe() : null; let loupeCv = null;
@@ -6011,12 +6110,12 @@ function drawDirect() {
   }
   if (S.tool === 'paint' && hover && !(gest && gest.kind === 'paint' && coarse)) { const rp = S.paint.size / 100 * Math.max(S.cur.w, S.cur.h) * 0.25, r = viewRect();
     const R = Math.max(3, rp * r[2] / fullOut()[0]); x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = 3; x.beginPath(); x.arc(hover[0], hover[1], R, 0, 7); x.stroke();
-    x.strokeStyle = S.paint.mode === 'light' ? '#fff3dc' : '#bcd0ff'; x.lineWidth = 1.2; x.beginPath(); x.arc(hover[0], hover[1], R, 0, 7); x.stroke(); }
+    x.strokeStyle = paintMode().ring; x.lineWidth = 1.2; x.beginPath(); x.arc(hover[0], hover[1], R, 0, 7); x.stroke(); }
   const tr = S.trail || (gest && gest.kind === 'paint' ? gest : null);
   if (tr && tr.trail && tr.trail.length > 1) { const now = performance.now(), fade = tr.fade ? clamp(1 - (now - tr.fade) / 500, 0, 1) : 1;
     if (fade <= 0) S.trail = null; else { x.save(); x.globalCompositeOperation = 'lighter'; x.lineCap = 'round'; x.lineJoin = 'round';
       for (let i = 1; i < tr.trail.length; i++) { const a = tr.trail[i - 1], b = tr.trail[i], age = clamp(1 - (now - b[2]) / 700, 0, 1) * fade; if (age <= 0) continue;
-        x.strokeStyle = S.paint.mode === 'light' ? 'rgba(255,226,170,' + (0.5 * age).toFixed(3) + ')' : 'rgba(120,160,255,' + (0.45 * age).toFixed(3) + ')'; x.lineWidth = 2 + 6 * age; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
+        x.strokeStyle = 'rgba(' + paintMode().trail + ',' + (0.48 * age).toFixed(3) + ')'; x.lineWidth = 2 + 6 * age; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
       x.restore(); schedule(); } }
   if (S.loupe && loupeCv) { const R = 84, lx = clamp(S.loupe.x - 70, R + 6, viewSize()[0] - R - 6), ly = clamp(S.loupe.y - 110, R + 6, viewSize()[1] - R - 6);
     x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 18; x.fillStyle = '#000'; x.beginPath(); x.arc(lx, ly, R + 2, 0, 7); x.fill(); x.restore();
@@ -8068,12 +8167,14 @@ syncers.push(healBar);
 let healHover = null, healDrag = null;
 viewEl.addEventListener('pointermove', e => { if (S.tool !== 'heal') return; const r = viewEl.getBoundingClientRect(); healHover = [e.clientX - r.left, e.clientY - r.top];
   if (healDrag) { const s = scr2src(healHover[0], healHover[1]), o = healDrag.o, d = [s[0] - healDrag.s0[0], s[1] - healDrag.s0[1]]; if (Math.hypot(d[0], d[1]) > 0.002) healDrag.moved = true;
-    if (healDrag.what === 'src') { o.dx = clamp(healDrag.d0[0] + d[0], -0.5, 0.5); o.dy = clamp(healDrag.d0[1] + d[1], -0.5, 0.5); }
+    if (healDrag.what === 'line') { healLineStep(s); }
+    else if (healDrag.what === 'src') { o.dx = clamp(healDrag.d0[0] + d[0], -0.5, 0.5); o.dy = clamp(healDrag.d0[1] + d[1], -0.5, 0.5); }
     else { o.x = clamp(healDrag.p0[0] + d[0], 0, 1); o.y = clamp(healDrag.p0[1] + d[1], 0, 1); }
     invalidate(0); }
   schedule(); });
 viewEl.addEventListener('pointerleave', () => { healHover = null; schedule(); });
 viewEl.addEventListener('pointerup', () => { if (!healDrag) return; const h = healDrag; healDrag = null;
+  if (h.what === 'line') { commit(h.n > 1 ? 'Healed a line (' + h.n + ' spots)' : S.healMode === 'clone' ? 'Clone spot' : 'Heal spot'); return; }
   if (!h.moved && h.what === 'spot') { P.spots.splice(P.spots.indexOf(h.o), 1); invalidate(0); commit('Heal spot removed'); return; }   // a click on a spot, without moving, removes it
   if (h.moved) commit(h.what === 'src' ? 'Heal source moved' : 'Heal spot moved'); });
 viewEl.addEventListener('pointerdown', e => {
@@ -8086,8 +8187,15 @@ viewEl.addEventListener('pointerdown', e => {
   if (s[0] < 0 || s[0] > 1 || s[1] < 0 || s[1] > 1) return;
   if (P.spots.length >= MAX_SPOTS) { toast('That is ' + MAX_SPOTS + ' spots, the limit. Remove one to add another.'); return; }
   const rr = S.healSize / 100, src = healSource(S.cur, s[0], s[1], rr), o = { x: s[0], y: s[1], r: rr, dx: src.dx, dy: src.dy, g: src.g }; if (S.healMode === 'clone') { o.c = 1; o.g = 1; }
-  P.spots.push(o); invalidate(0); commit(S.healMode === 'clone' ? 'Clone spot' : 'Heal spot');
+  P.spots.push(o); invalidate(0); healDrag = { what: 'line', o, s0: s, last: s, n: 1, r: rr, moved: false };
 }, true);
+function healLineStep(s) { // while dragging from an empty place: a new spot every so often along the path, each with its own source
+  const h = healDrag, asp = S.cur.w / S.cur.h, d = Math.hypot((s[0] - h.last[0]) * asp, s[1] - h.last[1]);
+  if (d < h.r * 1.05 || s[0] < 0 || s[0] > 1 || s[1] < 0 || s[1] > 1) return;
+  if (P.spots.length >= MAX_SPOTS) { if (!h.full) { h.full = 1; toast('That is ' + MAX_SPOTS + ' spots, the limit.'); } return; }
+  const src = healSource(S.cur, s[0], s[1], h.r), o = { x: s[0], y: s[1], r: h.r, dx: src.dx, dy: src.dy, g: src.g }; if (S.healMode === 'clone') { o.c = 1; o.g = 1; o.dx = h.o.dx; o.dy = h.o.dy; }
+  P.spots.push(o); h.last = s; h.n++; invalidate(0);
+}
 function drawExtra() { // heal circles, drawn over the overlay canvas
   if (S.tool !== 'heal' || !S.cur) return; const x = ovc.getContext('2d'), d = DPR(); x.save(); x.setTransform(d, 0, 0, d, 0, 0);
   const vr = viewRect(), rad = r => { const a = src2scr([0.5, 0.5]), b = src2scr([0.5, 0.5 + r]); return Math.hypot(a[0] - b[0], a[1] - b[1]); };
@@ -8098,6 +8206,252 @@ function drawExtra() { // heal circles, drawn over the overlay canvas
     x.setLineDash([3, 3]); x.beginPath(); x.arc(b[0], b[1], R, 0, 6.2832); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); x.setLineDash([]); }
   if (healHover) { x.strokeStyle = 'rgba(255,255,255,.85)'; x.beginPath(); x.arc(healHover[0], healHover[1], rad(S.healSize / 100), 0, 6.2832); x.stroke(); }
   x.restore();
+}
+
+// ============================================================================
+// Face retouch: one skin mask carries Smooth skin, Fade spots and Even tone; a blemish finder places
+// ordinary heal spots (each one can be moved or tapped away); brushes for teeth, eyes and under the eyes.
+// ============================================================================
+const FACE_KEYS = ['smooth', 'spots', 'even'];
+const FACE_INFO = { smooth: ['Smooth', 'Smooth skin', 'blur'], spots: ['Spots', 'Fade spots', 'dust'], even: ['Even tone', 'Even tone', 'tint'] };
+const faceMask = () => P.masks.find(m => m.face);
+function ensureFaceMask() {
+  let m = faceMask(); if (m) return m;
+  if (!S.cur || !GL) { toast('Face retouch needs WebGL2, which this browser does not have'); return null; }
+  if (S.noSkin === S.cur.id) return null;
+  if (P.masks.length >= MAXM) { toast('A photo can carry ' + MAXM + ' masks. Delete one to retouch.'); return null; }
+  const r = skinMask(S.cur);
+  if (r.cover < 0.002) { S.noSkin = S.cur.id; toast('No skin found in this photo. Use the Soften brush to paint where to retouch.', 3200); return null; }
+  busy(true, 'Finding the skin', 0.5); let ras; try { ras = refineRaster(S.cur, r.raster, { wide: 0 }); } finally { busy(false); }
+  m = newMask('brush', { name: 'Face retouch', raster: ras, face: 1 }); m.base = ras; m.refined = true; m.edgeShift = 0; m.edgeFeather = 0;
+  P.masks.push(m); uploaded = []; invalidate(1); return m;
+}
+function faceSet(k, v) { const m = ensureFaceMask(); if (!m) return false; m.adj[k] = v; invalidate(1); return true; }
+const faceGet = k => { const m = faceMask(); return m ? m.adj[k] || 0 : 0; };
+function faceDialCfg(k) {
+  return { label: FACE_INFO[k][1], name: FACE_INFO[k][1], min: 0, max: 100, step: 1, def: 0, span: 80, tick: 2, major: 10, detents: [0], get: () => faceGet(k), set: v => { faceSet(k, v); }, fmt: v => Math.round(v) + '' };
+}
+// Blemishes: on a 1100 px copy of the photo, inside the skin, find small places darker or redder than the skin around them.
+// Moles that are very dark, eyes, nostrils and brows are left alone: they are too dark, too big or sit in texture.
+function findBlemishes(img, sens) {
+  const fm = faceMask(); if (!fm || !fm.raster || !img.src || !GL) return [];
+  const k = 1100 / Math.max(img.w, img.h), w = Math.max(64, Math.round(img.w * Math.min(1, k))), h = Math.max(64, Math.round(img.h * Math.min(1, k))), n = w * h;
+  const px = E.readSource(img.src, w, h), L = new Float32Array(n), A = new Float32Array(n), Sk = new Float32Array(n), R = fm.raster;
+  for (let y = 0; y < h; y++) { const my = Math.min(MASK_RES - 1, (y + 0.5) / h * MASK_RES | 0);
+    for (let x = 0; x < w; x++) { const i = y * w + x, lab = oklab(toLin(px[i * 4] / 255), toLin(px[i * 4 + 1] / 255), toLin(px[i * 4 + 2] / 255)); L[i] = lab[0]; A[i] = lab[1];
+      Sk[i] = R[my * MASK_RES + Math.min(MASK_RES - 1, (x + 0.5) / w * MASK_RES | 0)] / 255; } }
+  const short = Math.min(w, h), r1 = Math.max(1, Math.round(short * 0.0018)), r2 = Math.max(4, Math.round(short * 0.011));
+  const mblur = (X, r) => { const a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = X[i] * Sk[i]; const b = boxBlur(a, w, h, r), c = boxBlur(Sk, w, h, r); for (let i = 0; i < n; i++) b[i] = c[i] > 1e-3 ? b[i] / c[i] : X[i]; return b; };
+  const Ls = mblur(L, r1), Lb = mblur(L, r2), As = mblur(A, r1), Ab = mblur(A, r2), cover = boxBlur(Sk, w, h, r2);
+  const grad = new Float32Array(n); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; grad[i] = Math.abs(Ls[i + 1] - Ls[i - 1]) + Math.abs(Ls[i + w] - Ls[i - w]); }
+  const tex = boxBlur(grad, w, h, r2 * 2), score = new Float32Array(n);
+  for (let i = 0; i < n; i++) { if (cover[i] < 0.9) continue; const dl = Lb[i] - Ls[i], da = As[i] - Ab[i];
+    if (dl > 0.16) continue;                                              // very dark: a mole, a nostril, a pupil
+    score[i] = Math.max(0, dl / 0.022) + Math.max(0, da / 0.011) * 0.85; }
+  const thr = lerp(2.6, 1.15, clamp(sens, 0, 1)), win = Math.max(2, r1 * 2), cand = [];
+  // the skin's own fine texture: a spot has to stand out from it
+  let tm = 0, tc = 0; for (let i = 0; i < n; i += 7) if (cover[i] > 0.9) { tm += tex[i]; tc++; } tm = tc ? tm / tc : 0.02;
+  for (let y = win; y < h - win; y++) for (let x = win; x < w - win; x++) { const i = y * w + x, v = score[i]; if (v < thr) continue;
+    if (tex[i] > tm * 2.2) continue;                                        // brows, lashes, hairline, the line of the lips
+    let peak = true; for (let yy = -win; yy <= win && peak; yy++) for (let xx = -win; xx <= win; xx++) if (score[i + yy * w + xx] > v) { peak = false; break; }
+    if (peak) cand.push([v, x, y]); }
+  cand.sort((a, b) => b[0] - a[0]);
+  const out = [], minD = r2 * 0.9;
+  for (const [v, x, y] of cand) { if (out.length >= 60) break; if (out.some(o => Math.hypot(o.px - x, o.py - y) < minD)) continue;
+    let ext = 0; for (let a = 0; a < 8; a++) { const cx = Math.cos(a * 0.785), cy = Math.sin(a * 0.785); let d = 1;
+      for (; d < r2 * 1.6; d++) { const xx = Math.round(x + cx * d), yy = Math.round(y + cy * d); if (xx < 0 || yy < 0 || xx >= w || yy >= h || score[yy * w + xx] < v * 0.35) break; } ext += d; }
+    const rp = clamp(ext / 8 * 1.45 + 1.5, r1 * 2.2, r2 * 1.5);
+    if (ext / 8 > r2 * 1.3) continue;                                    // too big to be a spot: a shadow or a feature
+    out.push({ px: x, py: y, x: (x + 0.5) / w, y: (y + 0.5) / h, r: rp / h, v }); }
+  return out;
+}
+function healBlemishes(sens) {
+  const img = S.cur; if (!img) return 0; if (!ensureFaceMask()) return 0;
+  P.spots = P.spots.filter(o => !o.a);                                   // a new search replaces the last one, keeps your own spots
+  const room = MAX_SPOTS - P.spots.length; if (room <= 0) { toast('The photo already has ' + MAX_SPOTS + ' heal spots, the limit.'); return 0; }
+  busy(true, 'Looking for spots', 0.4); let found = []; try { found = findBlemishes(img, sens); } finally { busy(false); }
+  for (const b of found.slice(0, Math.min(room, 40))) { const src = healSource(img, b.x, b.y, b.r); P.spots.push({ x: b.x, y: b.y, r: b.r, dx: src.dx, dy: src.dy, g: src.g, a: 1 }); }
+  invalidate(0); return Math.min(found.length, room, 40);
+}
+S.blemSens = 0.5;
+function findSpotsUI() {
+  const n = healBlemishes(S.blemSens); syncAll();
+  if (n) { commit('Removed ' + n + ' blemish' + (n > 1 ? 'es' : '')); toast('Removed ' + n + ' blemish' + (n > 1 ? 'es' : '') + '. Tap Remove, then tap any spot circle to bring one back.', 3400); }
+  else toast('No blemishes stood out. Tap Remove and tap a spot to heal it by hand.', 3000);
+}
+function autoRetouch() {
+  const m = ensureFaceMask(); if (!m) return;
+  const n = healBlemishes(S.blemSens);
+  const tgt = { smooth: 38, spots: 32, even: 34 }, a0 = { smooth: m.adj.smooth, spots: m.adj.spots, even: m.adj.even };
+  if (reduceMotion) Object.assign(m.adj, tgt); else { const t0 = performance.now(); const step = () => { const t = clamp((performance.now() - t0) / 420, 0, 1), e = 1 - Math.pow(1 - t, 3);
+    for (const k of FACE_KEYS) m.adj[k] = Math.round(lerp(a0[k], tgt[k], e)); invalidate(1); syncAll(); if (t < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); Object.assign(m.adj, a0); }
+  if (reduceMotion) { invalidate(1); syncAll(); }
+  setTimeout(() => { Object.assign(m.adj, tgt); commit('Auto retouch'); syncAll(); }, reduceMotion ? 0 : 460);
+  toast('Skin smoothed and evened' + (n ? ', ' + n + ' blemish' + (n > 1 ? 'es' : '') + ' removed' : '') + '. Fine-tune with the dials.', 3200);
+}
+function resetFace() {
+  const i = P.masks.findIndex(m => m.face); if (i >= 0) P.masks.splice(i, 1);
+  for (let j = P.masks.length - 1; j >= 0; j--) if (P.masks[j].paint && PAINT_MODES[P.masks[j].paint] && PAINT_MODES[P.masks[j].paint].face) P.masks.splice(j, 1);
+  P.spots = P.spots.filter(o => !o.a); uploaded = []; S.sel = Math.min(S.sel, P.masks.length - 1); syncAll(); invalidate(0); commit('Face retouch reset');
+}
+// ---- the Face tool (Simple): dials for the skin, Remove for spots and scars, brushes for teeth, eyes, under the eyes
+S.faceTool = 'smooth';
+const FACE_CHIPS = [['auto', 'Auto', 'wand'], ['smooth', 'Smooth', 'blur'], ['spots', 'Spots', 'dust'], ['even', 'Even tone', 'tint'], ['heal', 'Remove', 'heal'],
+  ['teeth', 'Teeth', 'whites'], ['eyes', 'Eyes', 'eye'], ['undereye', 'Under-eye', 'lo'], ['soften', 'Soften', 'brush']];
+function buildFacePane(host) {
+  const pane = el('div', 'spane'); pane.dataset.pane = 'face';
+  const note = el('div', 'snote'), chips = el('div', 'cchips'), extra = el('div'), dl = dial(faceDialCfg('smooth'));
+  const healCfg = { label: 'Spot size', name: 'Spot size', min: 0.6, max: 8, step: 0.1, def: 2.2, span: 5, tick: 0.2, major: 1, detents: [2.2], get: () => S.healSize, set: v => { S.healSize = v; schedule(); }, fmt: v => v.toFixed(1), commit: false };
+  const brushCfg = { label: 'Brush size', name: 'Brush size', min: 2, max: 40, step: 1, def: 8, span: 30, tick: 1, major: 5, detents: [8], get: () => S.paint.size, set: v => { S.paint.size = v; schedule(); }, fmt: v => Math.round(v) + '' };
+  const NOTES = { smooth: 'Smooths skin and keeps its texture. Drag the dial.', spots: 'Fades freckles and small dark marks', even: 'Takes out redness and blotches',
+    heal: 'Tap a pimple or spot to remove it. Drag along a scar.', teeth: 'Paint over the teeth', eyes: 'Paint over the eyes', undereye: 'Paint under the eyes to lift dark circles', soften: 'Paint skin the auto finder missed' };
+  const pick = id => {
+    if (id === 'auto') { autoRetouch(); id = 'smooth'; }
+    S.faceTool = id; S.paint.erase = false;
+    if (FACE_KEYS.includes(id)) dl.bind(faceDialCfg(id)); else if (id === 'heal') { S.healMode = 'heal'; dl.bind(healCfg); } else { S.paint.mode = id; if (S.paint.size > 20) S.paint.size = 8; dl.bind(brushCfg); }
+    chips.querySelectorAll('.cchip').forEach(c => c.classList.toggle('on', c.dataset.k === id));
+    note.textContent = NOTES[id] || ''; syncExtra(); if (appEl.dataset.mode === 'simple' && S.stool === 'face') applySToolMode();
+    if (id === 'heal' || PAINT_MODES[id]) hint(NOTES[id], 3200);
+  };
+  for (const [id, label, ic] of FACE_CHIPS) {
+    const c = el('button', 'cchip' + (id === 'auto' ? ' tog' : '')); c.type = 'button'; c.dataset.k = id; const v = el('b'); c.append(icon(ic), el('span', null, label), v); c.onclick = () => pick(id);
+    if (FACE_KEYS.includes(id)) syncers.push(() => { const x = faceGet(id); c.classList.toggle('mod', x > 0); v.textContent = x > 0 ? Math.round(x) : ''; });
+    if (id === 'heal') syncers.push(() => { const x = P.spots.length; c.classList.toggle('mod', x > 0); v.textContent = x || ''; });
+    if (PAINT_MODES[id]) syncers.push(() => { c.classList.toggle('mod', P.masks.some(m => m.paint === id)); });
+    chips.appendChild(c);
+  }
+  // under Spots: the blemish finder; under a brush: erase
+  const fr = el('div', 'srow'); fr.dataset.for = 'spots';
+  const fb = el('button', 'chip'); fb.type = 'button'; fb.append(icon('wand'), el('span', null, 'Find blemishes')); fb.onclick = findSpotsUI;
+  const sens = seg([['0.25', 'Gentle'], ['0.5', 'Normal'], ['0.8', 'Thorough']], () => String(S.blemSens), v => { S.blemSens = +v; });
+  fr.append(fb, sens); extra.appendChild(fr);
+  const br = el('div', 'srow'); br.dataset.for = 'brush';
+  const er = el('button', 'chip', 'Erase'); er.type = 'button'; er.onclick = () => { S.paint.erase = !S.paint.erase; er.classList.toggle('on', S.paint.erase); };
+  const rs = el('button', 'chip'); rs.type = 'button'; rs.append(icon('reset'), el('span', null, 'Reset face')); rs.onclick = resetFace;
+  br.append(er, rs); extra.appendChild(br);
+  const syncExtra = () => { extra.querySelectorAll('[data-for]').forEach(r => { const f = r.dataset.for; r.hidden = !(f === 'spots' ? S.faceTool === 'spots' || S.faceTool === 'heal' : f === 'brush' ? !!PAINT_MODES[S.faceTool] : false); });
+    er.classList.toggle('on', !!S.paint.erase); };
+  syncers.push(syncExtra);
+  pane.append(note, chips, extra, dl); host.appendChild(pane); pick('smooth'); return pane;
+}
+
+// ============================================================================
+// Camera: on a phone WARNA opens here. Every shot goes into the library, then a sheet asks: edit it, or keep shooting.
+// ============================================================================
+const CAM = { el: null, stream: null, track: null, facing: store.get('camFacing', 'environment'), grid: store.get('camGrid', false), timer: 0, torch: false, zoom: 1, shots: 0, last: null, busy: false, front: false, auto: false };
+const camOK = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && window.isSecureContext !== false;
+function buildCamera() {
+  if (CAM.el) return CAM.el;
+  const c = el('div'); c.id = 'cam'; c.hidden = true; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Camera');
+  const v = document.createElement('video'); v.setAttribute('playsinline', ''); v.muted = true; v.autoplay = true; CAM.v = v;
+  const grid = el('div', 'cgrid'), flash = el('div', 'cflash'), count = el('div', 'ccount'); count.hidden = true; CAM.flash = flash; CAM.count = count;
+  const btn = (ic, label, fn) => { const b = el('button', 'cbtn'); b.type = 'button'; b.setAttribute('aria-label', label); b.title = label; b.appendChild(icon(ic)); b.onclick = fn; return b; };
+  const top = el('div', 'ctop'), mark = el('div', 'cmark'); mark.append(el('i'), el('span', null, 'WARNA'));
+  const bx = btn('x', 'Close the camera', () => closeCamera());
+  const bTorch = btn('bolt', 'Flash', () => camTorch(!CAM.torch)); bTorch.hidden = true; CAM.bTorch = bTorch;
+  const bTimer = btn('timer', 'Timer', () => { CAM.timer = CAM.timer === 0 ? 3 : CAM.timer === 3 ? 10 : 0; syncCam(); }); CAM.bTimer = bTimer;
+  const bGrid = btn('grid', 'Grid', () => { CAM.grid = !CAM.grid; store.set('camGrid', CAM.grid); syncCam(); }); CAM.bGrid = bGrid;
+  const bFlip = btn('flipcam', 'Switch camera', () => { CAM.facing = CAM.facing === 'user' ? 'environment' : 'user'; store.set('camFacing', CAM.facing); CAM.zoom = 1; camStart(); });
+  top.append(bx, mark, bTorch, bTimer, bGrid, bFlip);
+  const zooms = el('div', 'zooms'); zooms.hidden = true; CAM.zooms = zooms;
+  const bot = el('div', 'cbot');
+  const gal = el('button', 'gal'); gal.type = 'button'; gal.setAttribute('aria-label', 'Open photos from your gallery'); gal.title = 'Your photos'; gal.appendChild(icon('gallery'));
+  gal.onclick = () => { closeCamera(); $('#file').click(); };
+  const sh = el('button', 'shut'); sh.type = 'button'; sh.setAttribute('aria-label', 'Take a photo'); sh.appendChild(el('b')); sh.onclick = () => camShoot(); CAM.shut = sh;
+  const last = el('button', 'last'); last.type = 'button'; last.setAttribute('aria-label', 'Edit the last photo'); last.hidden = true; last.onclick = () => camEdit(); CAM.lastBtn = last;
+  bot.append(gal, sh, last);
+  const msg = el('div', 'cmsg'); msg.hidden = true; CAM.msg = msg;
+  // after a shot: edit it, or keep shooting
+  const sheet = el('div', 'csheet'); sheet.hidden = true; CAM.sheet = sheet;
+  const sImg = el('img'); sImg.alt = ''; const sT = el('div', 'ct'); const sB = el('b', null, 'Photo taken'); const sS = el('span', null, 'Saved in your WARNA library'); sT.append(sB, sS); CAM.sImg = sImg; CAM.sSub = sS;
+  const ca = el('div', 'ca'), keep = el('button'), edit = el('button', 'pri'); keep.type = edit.type = 'button';
+  keep.append(icon('snap'), el('span', null, 'Keep shooting')); edit.append(icon('wand'), el('span', null, 'Edit photo'));
+  keep.onclick = () => { sheet.hidden = true; CAM.shut.focus(); }; edit.onclick = () => camEdit(); CAM.editBtn = edit; ca.append(keep, edit);
+  const cs = el('div', 'cs'), save = el('button', null, 'Save the original to my phone'); save.type = 'button'; save.onclick = () => camSaveOriginal(); cs.appendChild(save);
+  sheet.append(sImg, sT, ca, cs);
+  c.append(v, grid, flash, count, msg, top, zooms, bot, sheet);
+  // pinch to zoom, where the camera lets the page zoom
+  const pts = new Map(); let pinch = null;
+  c.addEventListener('pointerdown', e => { if (e.target !== v && e.target !== grid && e.target !== c) return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2 && CAM.caps && CAM.caps.zoom) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: CAM.zoom }; } });
+  c.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; camZoom(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, true); } });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; };
+  c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  document.addEventListener('keydown', e => { if (c.hidden) return; if (e.key === 'Escape') { e.preventDefault(); if (!sheet.hidden) sheet.hidden = true; else closeCamera(); } else if ((e.key === ' ' || e.key === 'Enter') && sheet.hidden && !e.target.closest('button')) { e.preventDefault(); camShoot(); } }, true);
+  document.addEventListener('visibilitychange', () => { if (c.hidden) return; if (document.hidden) camStop(); else camStart(); });
+  document.body.appendChild(c); CAM.el = c; syncCam(); return c;
+}
+function syncCam() {
+  if (!CAM.el) return; CAM.el.classList.toggle('grid', !!CAM.grid); CAM.el.classList.toggle('front', !!CAM.front);
+  CAM.bGrid.classList.toggle('on', !!CAM.grid); CAM.bTorch.classList.toggle('on', !!CAM.torch);
+  CAM.bTimer.classList.toggle('on', CAM.timer > 0); const t = CAM.bTimer.querySelector('small'); if (t) t.remove(); if (CAM.timer) CAM.bTimer.appendChild(el('small', null, CAM.timer + 's'));
+  CAM.zooms.querySelectorAll('button').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.z - CAM.zoom) < 0.05));
+}
+function camMessage(title, text, withRetry) {
+  const m = CAM.msg; m.textContent = ''; m.hidden = false;
+  const row = el('div', 'row2'), g = el('button', 'cpill pri'); g.type = 'button'; g.append(icon('gallery'), el('span', null, 'Open my photos')); g.onclick = () => { closeCamera(); $('#file').click(); };
+  row.appendChild(g); if (withRetry) { const r = el('button', 'cpill', 'Try again'); r.type = 'button'; r.onclick = () => camStart(); row.appendChild(r); }
+  m.append(el('b', null, title), el('p', null, text), row);
+}
+function camStop() { if (CAM.stream) CAM.stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); CAM.stream = null; CAM.track = null; CAM.torch = false; if (CAM.v) CAM.v.srcObject = null; }
+async function camStart() {
+  camStop(); CAM.msg.hidden = true; CAM.shut.disabled = true; let err = null;
+  const want = CAM.facing;
+  const tries = [{ facingMode: { ideal: want }, width: { ideal: 4096 }, height: { ideal: 3072 } }, { facingMode: { ideal: want }, width: { ideal: 1920 }, height: { ideal: 1440 } }, { facingMode: want }, true];
+  for (const video of tries) { try { CAM.stream = await navigator.mediaDevices.getUserMedia({ video, audio: false }); break; } catch (e) { err = e; if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) break; } }
+  if (CAM.el.hidden) { camStop(); return false; }   // closed while asking
+  if (!CAM.stream) {
+    const denied = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
+    camMessage(denied ? 'Camera is blocked' : 'No camera found', denied ? 'Allow the camera for this site in your browser settings, then try again. Or open photos you already have.' : 'This device has no camera WARNA can use. Open photos you already have instead.', denied);
+    return false; }
+  const v = CAM.v; v.srcObject = CAM.stream; try { await v.play(); } catch (e) {}
+  const tr = CAM.stream.getVideoTracks()[0]; CAM.track = tr; let st = {}; try { st = tr.getSettings ? tr.getSettings() : {}; } catch (e) {}
+  CAM.caps = {}; try { CAM.caps = tr.getCapabilities ? tr.getCapabilities() : {}; } catch (e) {}
+  CAM.front = (st.facingMode || want) === 'user';
+  CAM.bTorch.hidden = !CAM.caps.torch;
+  const zr = CAM.caps.zoom; CAM.zooms.textContent = '';
+  if (zr && zr.max > zr.min) { CAM.zooms.hidden = false; for (const z of [zr.min < 1 ? zr.min : null, 1, 2, 3, 5].filter(z => z != null && z >= zr.min && z <= zr.max)) { const b = el('button', null, (z < 1 ? z.toFixed(1).replace(/^0/, '') : z) + '×'); b.type = 'button'; b.dataset.z = z; b.onclick = () => camZoom(z); CAM.zooms.appendChild(b); } CAM.zoom = st.zoom || 1; }
+  else CAM.zooms.hidden = true;
+  CAM.shut.disabled = false; syncCam(); return true;
+}
+function camZoom(z, live) { const zr = CAM.caps && CAM.caps.zoom; if (!zr || !CAM.track) return; CAM.zoom = clamp(z, zr.min, zr.max); try { CAM.track.applyConstraints({ advanced: [{ zoom: CAM.zoom }] }); } catch (e) {} if (!live) syncCam(); else CAM.zooms.querySelectorAll('button').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.z - CAM.zoom) < 0.05)); }
+async function camTorch(on) { if (!CAM.track) return; try { await CAM.track.applyConstraints({ advanced: [{ torch: !!on }] }); CAM.torch = !!on; } catch (e) { CAM.torch = false; toast('This camera cannot use the flash here'); } syncCam(); }
+async function openCamera(auto) {
+  if (!camOK()) { if (!auto) toast('This browser cannot use a camera on this page'); return false; }
+  buildCamera(); CAM.auto = !!auto; CAM.sheet.hidden = true; CAM.el.hidden = false; document.documentElement.classList.add('cam-on');
+  const ok = await camStart();
+  if (!ok && auto && CAM.msg && /No camera/.test(CAM.msg.textContent)) closeCamera();   // a computer with no camera: go straight to the welcome screen
+  return ok;
+}
+function closeCamera() { if (!CAM.el) return; camStop(); CAM.el.hidden = true; CAM.sheet.hidden = true; document.documentElement.classList.remove('cam-on'); }
+const camStamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()); };
+async function camShoot() {
+  if (!CAM.stream || CAM.busy || CAM.shut.disabled) return; CAM.busy = true; CAM.shut.disabled = true;
+  try {
+    if (CAM.timer) { CAM.count.hidden = false; for (let n = CAM.timer; n > 0; n--) { CAM.count.textContent = n; await new Promise(r => setTimeout(r, 1000)); if (!CAM.stream) { CAM.count.hidden = true; return; } } CAM.count.hidden = true; }
+    CAM.flash.classList.remove('go'); void CAM.flash.offsetWidth; CAM.flash.classList.add('go'); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
+    let blob = null;
+    if (!CAM.front && window.ImageCapture && CAM.track) { try { blob = await new ImageCapture(CAM.track).takePhoto(); } catch (e) { blob = null; } }   // the sensor's full resolution, where the browser allows it
+    if (!blob) { const v = CAM.v, w = v.videoWidth, h = v.videoHeight; if (!w || !h) throw new Error('no frame');
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); if (CAM.front) { x.translate(w, 0); x.scale(-1, 1); }   // a selfie is kept as you saw it
+      x.drawImage(v, 0, 0, w, h); blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.95)); }
+    const f = new File([blob], 'WARNA-' + camStamp() + '.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+    CAM.shots++; CAM.lastFile = f; if (CAM.lastUrl) URL.revokeObjectURL(CAM.lastUrl); CAM.lastUrl = URL.createObjectURL(blob);
+    CAM.sImg.src = CAM.lastUrl; CAM.sSub.textContent = 'Saving to your WARNA library…'; CAM.editBtn.disabled = true; CAM.sheet.hidden = false;
+    const lb = CAM.lastBtn; lb.textContent = ''; const im = el('img'); im.src = CAM.lastUrl; im.alt = ''; lb.appendChild(im); if (CAM.shots > 1) lb.appendChild(el('em', null, CAM.shots)); lb.hidden = false;
+    CAM.wasFront = CAM.front;
+    await openFiles([f]);
+    CAM.sSub.textContent = CAM.shots > 1 ? CAM.shots + ' photos this session, all in your library' : 'Saved in your WARNA library'; CAM.editBtn.disabled = false;
+  } catch (e) { console.warn(e); toast('Could not take the photo. Try again.'); }
+  finally { CAM.busy = false; if (CAM.stream) CAM.shut.disabled = false; }
+}
+function camEdit() {
+  if (!CAM.lastFile) return; const front = CAM.wasFront; closeCamera(); hideInvite(true);
+  if (appEl.dataset.mode === 'simple') setSTool(front ? 'face' : 'looks', true);
+  hint(front ? 'Your selfie is ready. Try Auto in Face.' : 'Your photo is ready to edit', 3000);
+}
+async function camSaveOriginal() {
+  if (!CAM.lastFile) return;
+  try { const r = await (S.downloads || webDownloads()).save({ filename: CAM.lastFile.name, data: CAM.lastFile }); if (r && r.status === 'saved') toast('Saved ' + CAM.lastFile.name); } catch (e) { if (!(e && e.code === 'declined')) toast('Could not save the photo'); }
 }
 // ---- lens blur behind the subject ------------------------------------------------------------
 function blurBackground() {
@@ -9050,6 +9404,9 @@ function boot() {
     return libBoot().then(n => { if (!n && !S.lib.length && !store.get('inviteOff', false) && !fromHash && S.cur && (S.cur.kind === 'sample' || S.cur.kind === 'demo')) showInvite(); }, e => { console.warn(e); });
   });
   LIB.ready = ready;
+  { const bc = $('#b-cam'); if (bc) { bc.hidden = !camOK(); bc.onclick = () => openCamera(); } }
+  // on a phone WARNA starts on the camera (not when a shared recipe or preset link opened it)
+  if (camOK() && (coarse || isPhone()) && !(h && /^#(r[0-9u]-|p-)/.test(h)) && store.get('camStart', true)) ready.then(() => openCamera(true));
   if (!GL) toast('This browser has no WebGL2: running the reduced canvas pipeline', 4200);
   // capabilities arrive later, or never; the page is complete without them
   const cl = window.claude;
@@ -9077,7 +9434,7 @@ window.__app = {
   intro() { startIntro(); },
   force(m) { if (m) store.set('force', m); else store.del('force'); },
   exportTile(n) { EXPORT_TILE = n; },
-  openExport, applyTemplate, TPL, claudeLooks,
+  openExport, applyTemplate, TPL, claudeLooks, openCamera, closeCamera, camShoot, CAM, autoRetouch, healBlemishes, findBlemishes, faceSet, faceGet, ensureFaceMask, resetFace, setSTool: id => setSTool(id), PAINT_MODES,
   addDemos() { if (!GL) return; for (const k of DEMO_ORDER) if (!S.imgs.some(i => i.key === k)) addDemo(k, true); renderStrip(); }
 };
 })();

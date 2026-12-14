@@ -1,7 +1,7 @@
 // WARNA service worker: the app opens offline after the first visit.
 // Pages: network first (so a new deploy shows up at once), cached copy when offline.
 // Engine files, icons and fonts: served from cache, refreshed in the background.
-const CACHE = 'warna-v1';
+const CACHE = 'warna-v2';
 const CORE = ['/', '/manifest.webmanifest', '/icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
