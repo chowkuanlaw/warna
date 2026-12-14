@@ -50,3 +50,15 @@ vercel.json             output dir, wasm content type, caching headers
 | Colours and fonts | the `/* ===== WARNA ===== */` CSS block in `index.html` (`--acc` is the red) |
 | Welcome screen text and byline | `function showInvite()` in `index.html` |
 | Install name and colours | `manifest.webmanifest` |
+
+## Sample photos
+
+The five built-in sample photos were all taken in Malaysia. They come from Unsplash under the [Unsplash License](https://unsplash.com/license), and they are embedded in `index.html` (`SAMPLE_JPG`).
+
+| In the app | Photo | Photographer |
+|---|---|---|
+| Claypot (welcome photo) | [Claypot hawker, Kuala Lumpur](https://unsplash.com/photos/FiPot-1rsZw) | Ash Edmonds |
+| Wau maker | [Wau builder, Kraft Festival Johor](https://unsplash.com/photos/dQW3G4_oaUk) | NHN |
+| KLCC | [Petronas Twin Towers](https://unsplash.com/photos/kxEvTRN0dSk) | Alex Azabache |
+| Cameron Highlands | [Tea plantation at dusk](https://unsplash.com/photos/UAKWw2xb5iM) | Yves Cedric Schulze |
+| Langkawi | [Sunrise at Cenang Beach](https://unsplash.com/photos/dIArrAUjQV0) | Izuddin Helmi Adnan |
